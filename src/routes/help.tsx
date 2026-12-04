@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Help } from '@/components/lexforge/resources';
+export const Route=createFileRoute('/help')({head:()=>({meta:[{title:'LexForge — Help and Legal Resources'},{name:'description',content:'Help and Legal Resources — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Help and Legal Resources'},{property:'og:description',content:'Help and Legal Resources — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Help});

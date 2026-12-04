@@ -1,0 +1,15 @@
+CREATE TABLE public.legal_documents (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, act_name text NOT NULL, jurisdiction text NOT NULL, source text NOT NULL, original_text text NOT NULL, sections jsonb NOT NULL DEFAULT '[]', simulated boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.legal_documents TO authenticated; GRANT ALL ON public.legal_documents TO service_role;
+ALTER TABLE public.legal_documents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own documents" ON public.legal_documents FOR ALL TO authenticated USING (user_id = (select auth.uid())) WITH CHECK (user_id = (select auth.uid()));
+CREATE INDEX legal_documents_owner ON public.legal_documents(user_id, created_at DESC);
+CREATE TABLE public.projects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, name text NOT NULL, brief jsonb NOT NULL DEFAULT '{}', status text NOT NULL DEFAULT 'Pending', result jsonb, agent_step integer NOT NULL DEFAULT 0, error text, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.projects TO authenticated; GRANT ALL ON public.projects TO service_role;
+ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own projects" ON public.projects FOR ALL TO authenticated USING (user_id = (select auth.uid())) WITH CHECK (user_id = (select auth.uid()));
+CREATE INDEX projects_owner ON public.projects(user_id, created_at DESC);
+CREATE TABLE public.amendments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, document_id uuid NOT NULL REFERENCES public.legal_documents(id), title text NOT NULL, wording text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.amendments TO authenticated; GRANT ALL ON public.amendments TO service_role;
+ALTER TABLE public.amendments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own amendments" ON public.amendments FOR ALL TO authenticated USING (user_id = (select auth.uid())) WITH CHECK (user_id = (select auth.uid()) AND EXISTS (SELECT 1 FROM public.legal_documents d WHERE d.id = document_id AND d.user_id = (select auth.uid())));
+CREATE INDEX amendments_owner ON public.amendments(user_id, created_at DESC); CREATE INDEX amendments_document ON public.amendments(document_id);

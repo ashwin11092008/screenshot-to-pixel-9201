@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Projects } from '@/components/lexforge/results';
+export const Route=createFileRoute('/projects')({head:()=>({meta:[{title:'LexForge — Compliance Projects'},{name:'description',content:'Compliance Projects — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Compliance Projects'},{property:'og:description',content:'Compliance Projects — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Projects});

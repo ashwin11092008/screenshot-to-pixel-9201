@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LexForge architecture
+- Keep private workspace reads in authenticated browser queries and writes/AI in authenticated server functions so the public dashboard never leaks corpus data.
+- Run analysis agents as sequential persisted steps with a compare-and-set lock; a failed or ambiguous inference is never automatically replayed.
+- Separate exact citation matching from legal interpretation; only a matching document, section, jurisdiction, and literal quote can receive a citation-verified badge.
+- Extract PDFs in the browser with PDF.js and store original extracted text plus deterministic sections, avoiding native server dependencies.
+- Represent injected amendments as separate simulated corpus records and re-evaluate affected projects without replacing original statutory evidence.

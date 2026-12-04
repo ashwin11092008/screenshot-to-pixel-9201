@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Settings } from '@/components/lexforge/resources';
+export const Route=createFileRoute('/settings')({head:()=>({meta:[{title:'LexForge — Workspace Settings'},{name:'description',content:'Workspace Settings — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Workspace Settings'},{property:'og:description',content:'Workspace Settings — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Settings});

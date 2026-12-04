@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Monitoring } from '@/components/lexforge/monitoring';
+export const Route=createFileRoute('/monitoring')({head:()=>({meta:[{title:'LexForge — Regulatory Monitor'},{name:'description',content:'Regulatory Monitor — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Regulatory Monitor'},{property:'og:description',content:'Regulatory Monitor — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Monitoring});

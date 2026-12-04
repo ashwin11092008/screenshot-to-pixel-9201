@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Conflicts } from '@/components/lexforge/results';
+export const Route=createFileRoute('/conflicts')({head:()=>({meta:[{title:'LexForge — Legal Conflict Matrix'},{name:'description',content:'Legal Conflict Matrix — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Legal Conflict Matrix'},{property:'og:description',content:'Legal Conflict Matrix — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Conflicts});

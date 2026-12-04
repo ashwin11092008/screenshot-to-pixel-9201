@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Analysis } from '@/components/lexforge/analysis';
+export const Route=createFileRoute('/analysis')({head:()=>({meta:[{title:'LexForge — New Project Analysis'},{name:'description',content:'New Project Analysis — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — New Project Analysis'},{property:'og:description',content:'New Project Analysis — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Analysis});

@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Corpus } from '@/components/lexforge/corpus';
+export const Route=createFileRoute('/corpus')({head:()=>({meta:[{title:'LexForge — Legal Corpus'},{name:'description',content:'Legal Corpus — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:title',content:'LexForge — Legal Corpus'},{property:'og:description',content:'Legal Corpus — source-backed cross-jurisdictional regulatory intelligence and legal oversight.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Corpus});
