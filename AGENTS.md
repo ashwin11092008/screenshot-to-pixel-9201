@@ -35,3 +35,5 @@ use the editor.
 - Separate exact citation matching from legal interpretation; only a matching document, section, jurisdiction, and literal quote can receive a citation-verified badge.
 - Extract PDFs in the browser with PDF.js and store original extracted text plus deterministic sections, avoiding native server dependencies.
 - Represent injected amendments as separate simulated corpus records and re-evaluate affected projects without replacing original statutory evidence.
+- Ship official statutory text as immutable asset snapshots with original-source links, version caveats, and text hashes; never label incomplete or unverified editions current.
+- Retrieve provisions semantically with native-size gateway embeddings for both corpus chunks and project queries, and persist the selected exact text on the project for subsequent agents.

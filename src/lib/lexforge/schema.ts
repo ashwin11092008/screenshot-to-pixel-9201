@@ -9,12 +9,15 @@ export const solutionSchema = z.object({ title: z.string(), architecture: z.stri
 export const resultSchema = z.object({ summary: z.string(), claims: z.array(claimSchema), conflicts: z.array(conflictSchema), solutions: z.array(solutionSchema), gaps: z.array(z.string()) });
 export type AnalysisResult = z.infer<typeof resultSchema>;
 export type Claim = z.infer<typeof claimSchema>;
-export type CorpusDoc = { id: string; act_name: string; jurisdiction: string; source: string; original_text: string; sections: unknown; simulated: boolean };
+export type CorpusDoc = { id: string; act_name: string; jurisdiction: string; source: string; original_text: string; sections: unknown; simulated: boolean; created_at?: string; official?: boolean; version?: string; effective_dates?: string; coverage_status?: string; sha256?: string };
 export function extractSections(text: string) {
-  const matches = [...text.matchAll(/^(?:Article|Section|Sec\.?|§)\s*(\d+[\w.()-]*)[^\n]*/gim)];
-  if (!matches.length) return [{ number: 'Unsectioned document', text }];
-  const sections = matches.map((m, i) => ({ number: m[0].trim(), text: text.slice(m.index, matches[i + 1]?.index ?? text.length).trim() }));
-  if ((matches[0]?.index ?? 0) > 0) sections.unshift({ number: 'Preamble', text: text.slice(0, matches[0]?.index).trim() });
+  const named = [...text.matchAll(/^[ \t]*(?:#{1,6}[ \t]+)?(Article|Section|Sec\.?|§|Art\.)[ \t]*(\d+[\w.-]*)[^\n]*/gim)];
+  const numbered = [...text.matchAll(/^[ \t]*(?:#{1,6}[ \t]+)?(\d+(?:\.\d+)*)\.[ \t]+[^\n]*/gm)];
+  const matches = named.length >= 3 || !numbered.length ? named.map(m=>({index:m.index,number:`${m[1]?.toLowerCase()==='article'?'Article':'Section'} ${m[2]?.replace(/\.$/,'')}`})) : numbered.map(m=>({index:m.index,number:`Section ${m[1]}`}));
+  const unique = matches.filter((m,i)=>matches.findIndex(x=>x.number===m.number)===i);
+  if (!unique.length) return [{ number: 'Unsectioned document', text }];
+  const sections = unique.map((m, i) => ({ number: m.number, text: text.slice(m.index, unique[i + 1]?.index ?? text.length).trim() }));
+  if ((unique[0]?.index ?? 0) > 0) sections.unshift({ number: 'Preamble', text: text.slice(0, unique[0]?.index).trim() });
   return sections;
 }
 export function verifyClaim(claim: Claim, documents: CorpusDoc[]) {

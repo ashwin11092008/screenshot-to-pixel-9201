@@ -93,6 +93,7 @@ export type Database = {
           brief: NonNullable<Json>
           created_at: string
           error: string | null
+          evidence: NonNullable<Json>
           id: string
           name: string
           result: Json | null
@@ -105,6 +106,7 @@ export type Database = {
           brief?: NonNullable<Json>
           created_at?: string
           error?: string | null
+          evidence?: NonNullable<Json>
           id?: string
           name: string
           result?: Json | null
@@ -116,6 +118,7 @@ export type Database = {
           brief?: NonNullable<Json>
           created_at?: string
           error?: string | null
+          evidence?: NonNullable<Json>
           id?: string
           name?: string
           result?: Json | null
